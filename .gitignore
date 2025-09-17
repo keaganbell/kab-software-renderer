@@ -1,2 +1,5 @@
 .vscode/
+*.rdbg
+*.4coder
+
 build/
