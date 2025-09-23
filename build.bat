@@ -11,13 +11,12 @@ if "%~1"=="clean" (
     del %name%.pdb
 )
 
-set incs=-I%~dp0..\Source
 set libs=user32.lib gdi32.lib
 
 if not exist build (mkdir build)
 pushd build
 where /q cl (
-    cl -FC -W4 -Zi -O2 -MT -nologo %incs% ..\src\main.c -Fd%name%.pdb -Ferun.exe -link -INCREMENTAL:NO %libs%
+    cl -FC -W4 -Zi -O2 -MT -nologo ..\src\main.c -Fd%name%.pdb -Ferun.exe -link -INCREMENTAL:NO %libs%
 )
 popd
 
